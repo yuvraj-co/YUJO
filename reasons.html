@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>100 Reasons 🌸 — Our Little Universe</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#fdf8f3;--rose:#e8748a;--deep:#3d2c35;--pink:#f4b8c1}
+body{background:linear-gradient(160deg,#fef0f8 0%,#fdf8f3 40%,#f0f8fe 100%);color:var(--deep);font-family:Georgia,serif;overflow-x:hidden;min-height:100vh}
+.back{position:fixed;top:1.2rem;left:1.5rem;z-index:200;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid rgba(244,184,193,.4);border-radius:50px;padding:.5rem 1.2rem;text-decoration:none;color:var(--rose);font-size:.85rem;transition:all .3s}
+.back:hover{background:var(--rose);color:#fff}
+.hero{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 2rem;background:linear-gradient(180deg,#fce8ed 0%,transparent 100%)}
+.hero h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:400}
+.hero h1 em{color:var(--rose)}
+.hero p{margin-top:1rem;font-style:italic;color:#9a7080;font-size:1.1rem}
+.search-wrap{max-width:400px;margin:1.5rem auto 0;position:relative}
+.search-wrap input{width:100%;padding:.8rem 1.2rem;border:2px solid rgba(232,116,138,.3);border-radius:50px;font-family:Georgia,serif;font-size:1rem;color:var(--deep);background:rgba(255,255,255,.8);backdrop-filter:blur(10px);outline:none;transition:border .3s}
+.search-wrap input:focus{border-color:var(--rose)}
+.reasons-wrap{padding:3rem 1.5rem;max-width:1000px;margin:0 auto}
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.r-card{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid rgba(244,184,193,.3);border-radius:16px;padding:1.2rem 1.3rem;cursor:pointer;transition:all .35s ease;opacity:0;animation:cardIn .4s ease forwards}
+.r-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 15px 40px rgba(232,116,138,.15);border-color:rgba(232,116,138,.4)}
+.r-card.fav{background:linear-gradient(135deg,rgba(252,213,181,.3),rgba(244,184,193,.3));border-color:var(--rose)}
+.r-num{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.4rem;font-family:sans-serif}
+.r-text{font-size:.95rem;line-height:1.6;color:#5a3a45}
+.r-fav-btn{float:right;background:none;border:none;cursor:pointer;font-size:1.1rem;opacity:.4;transition:all .2s;margin-top:.2rem}
+.r-fav-btn:hover,.r-card.fav .r-fav-btn{opacity:1}
+.count-badge{display:inline-block;background:linear-gradient(135deg,var(--rose),#e8909a);color:#fff;font-size:.7rem;padding:.25rem .7rem;border-radius:50px;margin-left:.8rem;font-family:sans-serif;vertical-align:middle}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;padding:4rem 2rem}
+footer a{color:var(--rose);text-decoration:none;font-size:1rem;border-bottom:1px solid var(--rose)}
+@keyframes riseUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1,.hero p{opacity:0;animation:riseUp .9s ease forwards}.hero p{animation-delay:.3s}
+</style>
+</head>
+<body>
+<a href="index.html" class="back">← Home</a>
+<div class="hero">
+  <h1>100 <em>Reasons</em> 🌸</h1>
+  <p>One hundred reasons I love Jocelyn Garcia. <span id="favCount" class="count-badge">0 favourited</span></p>
+  <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search reasons... ✦"/></div>
+</div>
+<div class="reasons-wrap"><div class="reasons-grid" id="reasonsGrid"></div></div>
+<footer><a href="future.html">Next: Our Future →</a></footer>
+<script>
+const reasons=[
+  "The way you found me in a random Roblox game and never left","You make every world better just by being in it","The ehehe laugh — I could listen to it forever","How we can talk for hours without running out of things to say","You're brave in ways you probably don't even realize","Your creativity — your avatars, your style, everything","The way you're always down for an adventure","Every sunset we watched together, even virtual ones","How you stayed. Even when you didn't have to.","The fact that May 17th exists because of you",
+  "Your voice when you're excited about something","How you make ordinary moments feel special","The way you care — deeply, genuinely","Your patience with me, always","That you chose me back","Every screenshot I kept of us that you didn't know about","The flower fields, the rain, the galaxy skies — all of it, with you","How time disappears when I'm with you","Your laugh in the middle of something serious","The way you say goodbye and still keep talking",
+  "That you make me want to be better","Your warmth that comes through even through a screen","Every inside joke we have","The way you explore new games with the same excitement every time","You never make me feel judged","How you remember the little things","Your ability to find beauty in small moments","The heart platform photo — we lay on a heart together, Jocelyn","That you're real. Behind all the pixels, you're so real.","The way you showed up that January",
+  "Your kindness to everyone you meet","How you handle hard things with grace","The way your voice sounds when you're happy","Every 'good morning' that made my day","Your genuineness — what you see is what you get","That you make me laugh, every single day","The way we found each other in the most random way","Your sense of humour — actually funny, not just trying to be","How you make silence feel comfortable","Every conversation that went until 3am",
+  "The way you said yes on May 17th","Your warmth. Genuine, unconditional warmth.","How you light up when something excites you","The fact that you explore everything with wonder","Your ability to make any game feel like an adventure","The lake, the bench, the dock — everywhere we sat and talked","How you never rush me","Your realness in a world full of performance","The way you're both soft and strong","Every time you made me feel like I wasn't alone",
+  "Your taste — in music, in games, in everything","How you find the prettiest spots in every world","The way you pose in screenshots — so natural","Your dark aesthetic era and your cute explorer era and every era","How you made Roblox feel like a real place to me","The picnic scene — forest lanterns, red blanket, you","Every world we found together that felt like ours","Your ability to be present, really present, with me","How you remember our firsts","The way you say things that I didn't know I needed to hear",
+  "Your kindness toward the things I care about","How you show up for me, consistently","The galaxy sky photo — a whole universe above us","Every adventure we didn't plan but happened anyway","Your energy — soft but electric","The way you exist in every space with such ease","How you made January 30th the best accident of my life","Your openness — you share yourself genuinely","The way you've grown since I met you","Every late night that turned into early morning",
+  "How you handle emotions — with honesty and grace","Your authenticity. Always.","The way you make me feel seen","How you chose me too, and that still amazes me","Your presence, even across a screen","The dock photos — just the two of us and the infinite water","Every random game that became a memory because you were there","How you laugh at my jokes even when they're not that good","Your patience with loading screens and bad internet","The way this love happened so naturally neither of us questioned it",
+  "Your style evolution across every avatar I've seen","How you handle hard days — quietly strong","The way we fit, as people","Every world you introduced me to first","Your adventurous spirit dressed up in a cute avatar","The way you make me feel like I belong somewhere","How you remember our story the same way I do","Your softness that you don't always show everyone","The fact that you were *you* from day one — no performance, no pretending","Every 'I love you' and the way it always feels new",
+  "How you exist beyond the game — in my thoughts, my days, my plans","The way this whole story sounds crazy but feels completely right","Your laughter — the realest sound in any world","How you make 'us' feel like the easiest thing in the world","The adventures still ahead of us","Every future sunset we haven't watched yet","How you made me believe in random servers and perfect timing","The way you love — wholeheartedly, no holding back","That somewhere in all of this, you became my home","You. All of you. Just you."
+];
+let favs=JSON.parse(localStorage.getItem('reasons_favs')||'[]');
+function renderReasons(list){
+  const grid=document.getElementById('reasonsGrid');
+  grid.innerHTML='';
+  list.forEach((r,i)=>{
+    const idx=reasons.indexOf(r);
+    const card=document.createElement('div');
+    card.className='r-card'+(favs.includes(idx)?' fav':'');
+    card.style.animationDelay=(i*.02)+'s';
+    card.innerHTML=`<button class="r-fav-btn" data-idx="${idx}" title="favourite">${favs.includes(idx)?'❤️':'🤍'}</button><div class="r-num">Reason #${idx+1}</div><div class="r-text">${r}</div>`;
+    card.querySelector('.r-fav-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      const id=parseInt(e.target.dataset.idx);
+      if(favs.includes(id))favs=favs.filter(f=>f!==id);
+      else favs.push(id);
+      localStorage.setItem('reasons_favs',JSON.stringify(favs));
+      updateCount();
+      renderReasons(currentList());
+    });
+    grid.appendChild(card);
+  });
+}
+function updateCount(){document.getElementById('favCount').textContent=favs.length+' favourited';}
+function currentList(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  return q?reasons.filter(r=>r.toLowerCase().includes(q)):reasons;
+}
+document.getElementById('searchInput').addEventListener('input',()=>renderReasons(currentList()));
+updateCount();renderReasons(reasons);
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Future 🌙 — Our Little Universe</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#fdf8f3;--rose:#e8748a;--deep:#3d2c35;--pink:#f4b8c1;--lavender:#d4b8e0}
+body{background:linear-gradient(160deg,#0d0820 0%,#1a0d2e 60%,#0d1520 100%);color:#fff;font-family:Georgia,serif;overflow-x:hidden;min-height:100vh}
+.back{position:fixed;top:1.2rem;left:1.5rem;z-index:200;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.5rem 1.2rem;text-decoration:none;color:#fff;font-size:.85rem;transition:all .3s}
+.back:hover{background:var(--rose);border-color:var(--rose)}
+.stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--dur) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 3rem;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:400}
+.hero h1 em{color:var(--lavender)}
+.hero p{margin-top:1rem;font-style:italic;color:#c4b0d8;font-size:1.1rem}
+.dreams{padding:3rem 2rem;max-width:800px;margin:0 auto;position:relative;z-index:1}
+.dream-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.5rem 1.8rem;margin-bottom:1rem;cursor:pointer;transition:all .4s ease;opacity:0;animation:dreamIn .5s ease forwards;display:flex;align-items:flex-start;gap:1.2rem}
+.dream-item:hover{background:rgba(212,184,224,.1);border-color:rgba(212,184,224,.4);transform:translateX(6px)}
+.dream-item.done{background:rgba(100,220,150,.07);border-color:rgba(100,220,150,.3)}
+.dream-check{width:28px;height:28px;border-radius:50%;border:2px solid rgba(212,184,224,.5);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;margin-top:.1rem}
+.dream-item.done .dream-check{background:rgba(100,220,150,.3);border-color:rgba(100,220,150,.7)}
+.dream-check-mark{opacity:0;font-size:.9rem;transition:opacity .3s}
+.dream-item.done .dream-check-mark{opacity:1}
+.dream-emoji{font-size:1.4rem;flex-shrink:0}
+.dream-content h3{font-size:1.05rem;color:#e0d0f0;margin-bottom:.3rem}
+.dream-content p{font-size:.9rem;color:#a090b8;font-style:italic;line-height:1.6}
+.progress-wrap{position:sticky;bottom:1.5rem;left:0;right:0;display:flex;justify-content:center;padding:1rem 2rem;z-index:10}
+.progress-bar-outer{background:rgba(255,255,255,.1);border-radius:50px;height:6px;max-width:300px;width:100%;overflow:hidden;margin:.5rem 0}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--lavender),#c8a0f0);border-radius:50px;transition:width .6s ease}
+.progress-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#a090b8;font-family:sans-serif;text-align:center}
+@keyframes dreamIn{from{opacity:0;transform:translateX(-15px)}to{opacity:1;transform:translateX(0)}}
+footer{text-align:center;padding:4rem 2rem;position:relative;z-index:1}
+footer a{color:var(--lavender);text-decoration:none;font-size:1rem;border-bottom:1px solid var(--lavender)}
+@keyframes riseUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1,.hero p{opacity:0;animation:riseUp .9s ease forwards}.hero p{animation-delay:.3s}
+</style>
+</head>
+<body>
+<div class="stars-bg" id="starsEl"></div>
+<a href="index.html" class="back">← Home</a>
+<div class="hero">
+  <h1>Our <em>Future</em> 🌙</h1>
+  <p>Everything I want to do with you. Tap each dream to check it off. 🌟</p>
+</div>
+<div class="dreams" id="dreamsWrap"></div>
+<div class="progress-wrap">
+  <div style="text-align:center;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);padding:.8rem 1.5rem;border-radius:50px;border:1px solid rgba(255,255,255,.1)">
+    <div class="progress-label"><span id="doneCount">0</span> / <span id="totalCount">0</span> dreams</div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar" style="width:0%"></div></div>
+  </div>
+</div>
+<footer><a href="finale.html">Next: The Finale ✨</a></footer>
+<script>
+const dreams=[
+  {emoji:"🎮",title:"Play every game together",desc:"Every new world, every new adventure. Always side by side."},
+  {emoji:"🌅",title:"Watch a real sunset together",desc:"Not just a virtual one. A real one, in the real world, together."},
+  {emoji:"🌸",title:"Have a real picnic",desc:"Red blanket, basket, food, you — just like the Roblox one but real."},
+  {emoji:"✈️",title:"Travel somewhere together",desc:"Anywhere. Somewhere neither of us has been. Our first real adventure."},
+  {emoji:"🎬",title:"Movie marathon night",desc:"Pick terrible movies and stay up until we fall asleep."},
+  {emoji:"🌙",title:"Stay up until sunrise",desc:"Just talking. Like we always do. But watch the sun actually come up."},
+  {emoji:"📸",title:"Take a thousand real photos",desc:"Of us. Of everywhere we go. Fill up the camera roll."},
+  {emoji:"🎡",title:"Go to a real amusement park",desc:"Ferris wheel, cotton candy, the whole thing."},
+  {emoji:"🌊",title:"Watch the ocean together",desc:"Real waves. Real salt air. Your hand in mine."},
+  {emoji:"🏔️",title:"Climb a real mountain",desc:"Not a Roblox one. A real one. And take a photo at the top."},
+  {emoji:"🌻",title:"Visit a real sunflower field",desc:"Because we went to one in Roblox and it was perfect."},
+  {emoji:"🍜",title:"Cook together",desc:"Something ambitious, probably messy, definitely fun."},
+  {emoji:"💫",title:"Make a scrapbook of us",desc:"Print the photos. Write the captions. Keep it forever."},
+  {emoji:"🎵",title:"Make an actual playlist for us",desc:"Songs that mean something. Songs that are just ours."},
+  {emoji:"🌌",title:"Stargaze somewhere dark",desc:"Lie on our backs and look up at a real night sky."},
+  {emoji:"🏠",title:"Build a home together someday",desc:"Wherever that is. Whatever that looks like. With you."},
+  {emoji:"🐾",title:"Get a pet together",desc:"A reason to stay soft and silly and caring, always."},
+  {emoji:"💍",title:"Make it forever",desc:"However that looks. Whenever that comes. I'm already sure."},
+];
+let done=JSON.parse(localStorage.getItem('future_done')||'[]');
+function render(){
+  const wrap=document.getElementById('dreamsWrap');
+  wrap.innerHTML='';
+  dreams.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='dream-item'+(done.includes(i)?' done':'');
+    el.style.animationDelay=(i*.04)+'s';
+    el.innerHTML=`<div class="dream-check"><span class="dream-check-mark">✓</span></div><div class="dream-emoji">${d.emoji}</div><div class="dream-content"><h3>${d.title}</h3><p>${d.desc}</p></div>`;
+    el.addEventListener('click',()=>{
+      if(done.includes(i))done=done.filter(x=>x!==i);else done.push(i);
+      localStorage.setItem('future_done',JSON.stringify(done));
+      render();
+    });
+    wrap.appendChild(el);
+  });
+  const pct=done.length/dreams.length*100;
+  document.getElementById('doneCount').textContent=done.length;
+  document.getElementById('totalCount').textContent=dreams.length;
+  document.getElementById('progressBar').style.width=pct+'%';
+}
+render();
+const stars=document.getElementById('starsEl');
+for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.5+.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s`;stars.appendChild(s);}
+</script>
+</body>
+</html>
